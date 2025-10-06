@@ -1,0 +1,14 @@
+.footer{
+    color:$navtxt;
+    text-align: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background:$bgnav;
+    height: 3rem;
+    width: 100%;
+    @include pl(2rem);
+    @include pr(2rem);
+    position: absolute;
+    bottom: 0;
+}

@@ -1,0 +1,1074 @@
+@charset "UTF-8";
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-size: 100%;
+}
+
+body {
+  font-family: sans-serif;
+}
+
+html {
+  font-size: 100%;
+}
+
+li {
+  list-style-type: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+.textcenter {
+  text-align: center;
+}
+
+.connexion {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  background: url(../image/handshake-3962172_1920.jpg);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  overflow: hidden;
+}
+.connexion-container {
+  position: absolute;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 7, 37, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.connexion-container-form {
+  background: rgba(40, 40, 41, 0.4);
+  backdrop-filter: blur(10px);
+  width: 80%;
+  max-width: 500px;
+  padding: 1rem;
+  text-align: center;
+  color: wheat;
+  border-radius: 2rem;
+}
+.connexion-container-form-bloc {
+  margin-top: 2rem;
+}
+.connexion-container-form-bloc input {
+  border-radius: 5rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+.connexion-container-form-bloc-alert {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  border-radius: 5rem;
+}
+
+/* Styles de la section de déconnexion */
+.deconnexion {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: white;
+  padding: 20px;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3);
+  z-index: 1001;
+  border-radius: 10px;
+  text-align: center;
+  width: 300px;
+}
+
+/* Styles pour l'overlay */
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(5px);
+  z-index: 1000;
+}
+
+/* Classes actives */
+.active {
+  display: block;
+}
+
+/* Styles des boutons */
+.btn-group {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.btn-group button, .btn-group a {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn-confirm {
+  background-color: #28a745;
+  color: white;
+}
+
+.btn-cancel {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-group button:hover, .btn-group a:hover {
+  opacity: 0.8;
+}
+
+.detail-entete {
+  text-align: center;
+  color: rgb(212, 3, 3);
+}
+.detail-espace {
+  margin-bottom: 1rem;
+}
+.detail-para {
+  margin-left: 10rem;
+  margin-right: 10rem;
+}
+.detail-para-miniscule, .detail-para-salle {
+  text-transform: lowercase;
+}
+.detail-para-majuscule {
+  text-transform: uppercase;
+}
+.detail-para-nom, .detail-para-typeactivite {
+  text-transform: uppercase;
+}
+.detail-para-prenom {
+  text-transform: capitalize;
+}
+.detail-title {
+  color: rgb(128, 0, 32);
+  text-decoration: underline;
+  margin-left: 5rem;
+}
+.detail-region {
+  width: 60%; /* Largeur de la table */
+  margin: 50px auto; /* Centre la table horizontalement */
+  border-collapse: collapse;
+  background-color: rgb(245, 206, 148);
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); /* Ombre légère */
+  border-radius: 8px;
+  overflow: hidden;
+}
+.detail-region th, .detail-region td {
+  border: 1px solid rgb(245, 206, 148);
+  padding: 12px;
+  text-align: center;
+}
+.detail-region thead {
+  background-color: rgb(150, 50, 30); /* Bleu vif */
+  color: white;
+  font-weight: bold;
+}
+.detail-region tbody tr:nth-child(even) {
+  background-color: rgb(245, 206, 148);
+}
+.detail-region-title {
+  text-align: center;
+  color: rgb(212, 3, 3);
+}
+
+.footer {
+  color: white;
+  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgb(128, 0, 32);
+  height: 3rem;
+  width: 100%;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  position: absolute;
+  bottom: 0;
+}
+
+.nav {
+  background: rgb(128, 0, 32);
+}
+.nav-profil {
+  display: flex;
+  gap: 2rem;
+}
+.nav-link {
+  color: blue;
+}
+.nav-item {
+  margin-right: 1rem;
+}
+.nav-item:hover {
+  background: rgb(209, 130, 130);
+  border-radius: 5px;
+  color: blue;
+}
+.nav-item a {
+  color: blue;
+}
+.nav-item:hover {
+  color: red;
+}
+
+.inscription {
+  margin: 0;
+  padding: 0;
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: url(../image/fond2.jpg) no-repeat center center/cover;
+  background-size: cover;
+}
+.inscription-container {
+  position: absolute;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.8); /* Noir semi-transparent */
+  color: whitesmoke;
+  display: flex;
+  justify-content: center; /* Centre horizontalement */
+  align-items: center; /* Centre verticalement */
+}
+.inscription-container-page {
+  background: rgba(255, 255, 255, 0.1); /* Effet vitre */
+  backdrop-filter: blur(10px); /* Flou pour l'effet verre */
+  padding: 2rem;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 500px; /* Évite que le formulaire soit trop large */
+  text-align: center;
+}
+.inscription-container-page-form-detail-alert {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  border-radius: 5rem;
+}
+.inscription-container-page-form-detail button {
+  background: rgb(15, 44, 3);
+  width: 8rem;
+  color: whitesmoke;
+  border-radius: 5rem;
+}
+.inscription-container-page-form-detail a {
+  color: yellowgreen;
+}
+.inscription-container-page-form-detail input {
+  border-radius: 5rem;
+}
+
+.insert {
+  width: 100%;
+  height: 100vh;
+  padding-top: 8rem;
+}
+.insert-etablissement {
+  width: 100%;
+}
+.insert-etablissement-container {
+  text-align: center;
+}
+.insert-etablissement-container-post {
+  width: 50%;
+  padding: 2px;
+  margin: auto;
+}
+.insert-etablissement-container-post-button {
+  background: darkolivegreen;
+  border-radius: 1rem;
+  padding: 0.5rem 1rem;
+  color: whitesmoke;
+}
+.insert-etablissement-container-post-select {
+  width: 100%;
+  height: 2rem;
+  text-transform: uppercase;
+  border-radius: 1rem;
+  padding-left: 1.5rem;
+}
+.insert-complet {
+  width: 100%;
+  height: auto;
+  padding-left: 2rem;
+  text-align: center;
+  padding-bottom: 1rem;
+  padding-top: 4rem;
+}
+.insert-element {
+  padding-left: 2rem;
+  height: 100vh;
+  text-align: center;
+}
+.insert-element-title {
+  font-style: oblique;
+  color: rgb(212, 3, 3);
+}
+.insert-element-sous {
+  color: rgb(128, 0, 32);
+}
+.insert-element-form-bloc {
+  margin-bottom: 1rem;
+}
+.insert-element-form-bloc label {
+  font-size: 1.1rem;
+}
+.insert-element-form-bloc-select {
+  width: 30rem;
+  height: 1.7rem;
+  border-radius: 5rem;
+}
+.insert-element-form-bloc-select-type {
+  width: 30rem;
+  height: 1.7rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  border-radius: 5rem;
+}
+.insert-element-form-bloc-select-twotype {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+.insert-element-form-bloc-select-twotype select {
+  padding-left: 1rem;
+  padding-right: 1rem;
+  width: 14rem;
+  height: 1.7rem;
+  border-radius: 5rem;
+}
+.insert-element-form-bloc input {
+  width: 30rem;
+  height: 1.7rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  border-radius: 5rem;
+}
+.insert-element-form-bloc-dimension {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+  gap: 1rem;
+}
+.insert-element-form-bloc-dimension div input {
+  width: 10rem;
+}
+.insert-element-form-bloc-button {
+  margin-top: 1rem;
+  background: rgb(0, 108, 250);
+  color: linen;
+  width: 10rem;
+  height: 1.7rem;
+  border-radius: 5rem;
+}
+.insert-element-form-bloc-flex {
+  display: flex;
+  justify-content: center;
+  gap: 5rem;
+}
+.insert-element-form-bloc-flex input {
+  width: 10rem;
+  border-radius: 1px;
+}
+.insert-element-form-bloc-flex select {
+  width: 10rem;
+}
+.insert-element-form-bloc-flex-date {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+.insert-element-form-bloc-flex-date input {
+  width: 5rem;
+}
+.insert-element-form-bloc-flex-date select {
+  width: 10rem;
+}
+.insert-element-form-bloc-flex-date-fin {
+  border-radius: none;
+  background: #000;
+  border-color: red;
+}
+.insert-element-form-bloc textarea {
+  width: 30rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  border-radius: 1rem;
+  height: 5rem;
+}
+.insert-number-phone {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+.insert-number-phone div input {
+  width: 10rem;
+}
+
+.insert-detail {
+  text-align: center;
+}
+
+.list {
+  background: beige;
+  width: auto;
+  height: auto;
+  padding-top: 1rem;
+  padding-right: 2rem;
+  padding-left: 2rem;
+}
+.list-etablissement {
+  padding-right: 2rem;
+  padding-left: 2rem;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+.list-etablissement-lien {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+.list-etablissement-lien-insert {
+  background: rgb(1, 114, 1);
+  width: auto;
+  height: 2rem;
+  padding-right: 1rem;
+  padding-left: 1rem;
+  border: 5px double rgb(31, 99, 0);
+  color: rgb(218, 248, 255);
+}
+.list-etablissement-lien a:hover {
+  color: red;
+}
+.list-etablissement-title {
+  color: rgb(212, 3, 3);
+  text-align: center;
+}
+.list-etablissement-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 2rem;
+}
+.list-etablissement-section-table {
+  margin-top: 2rem;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+.list-etablissement-section-table-thead {
+  background: rgb(100, 60, 20);
+  color: rgb(245, 206, 148);
+  height: 2rem;
+}
+.list-etablissement-section-table-thead-tr-th-region {
+  padding-left: 2rem;
+  width: 20rem;
+}
+.list-etablissement-section-table-thead-tr-th-type {
+  width: 5rem;
+}
+.list-etablissement-section-table-thead-tr-th-lieu {
+  width: 20rem;
+  padding-left: 2rem;
+}
+.list-etablissement-section-table-thead-tr-th-param {
+  padding-right: 2rem;
+  width: 5rem;
+}
+.list-etablissement-section-table-tbody {
+  background: rgb(245, 206, 148);
+  height: 2rem;
+}
+.list-etablissement-section-table-tbody-type {
+  color: red;
+}
+.list-etablissement-section-table-tbody-td {
+  padding-left: 2rem;
+  padding-right: 2rem;
+  color: rgb(60, 60, 60);
+  text-transform: lowercase;
+}
+.list-etablissement-section-table-tbody-td a {
+  color: rgb(70, 90, 110);
+}
+.list-etablissement-section-table-tbody-td a:hover {
+  color: rgb(85, 107, 47);
+}
+.list-etablissement-section-table-tbody-td a::first-letter {
+  text-transform: uppercase;
+}
+.list-etablissement-section-table-tbody-td-form a {
+  color: rgb(90, 50, 20);
+}
+.list-etablissement-section-table-tbody-td-form a:hover {
+  color: rgb(178, 34, 34);
+}
+.list-etablissement-section-table-tbody td::first-letter {
+  text-transform: uppercase;
+}
+.list-detail-nav {
+  background: rgb(245, 206, 148);
+  height: auto;
+  padding-top: 1rem;
+  padding-right: 2rem;
+  padding-left: 2rem;
+  width: 100%;
+  position: fixed;
+}
+.list-detail-nav-profil {
+  color: brown;
+  text-align: center;
+}
+.list-detail-nav-profil-link {
+  color: brown;
+}
+.list-detail-nav-profil a:hover {
+  color: coral;
+}
+.list-detail-nav-list {
+  margin-top: 2rem;
+}
+.list-detail-nav-list a {
+  color: rgb(40, 80, 120);
+}
+.list-detail-nav-list-item {
+  margin-bottom: 1rem;
+  border-style: outset;
+  border-color: beige;
+  width: 4rem;
+}
+.list-detail-nav-retour {
+  background: rgb(180, 100, 30);
+  border: double 3px rgb(255, 174, 0);
+  width: 5rem;
+  border-radius: 0.5rem;
+}
+.list-detail-bloc {
+  width: 100%;
+  padding-top: 8rem;
+  padding-bottom: 2rem;
+}
+.list-detail-bloc-btninsert {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-right: 2rem;
+}
+.list-detail-bloc-btninsert a {
+  background: rgb(180, 100, 30);
+  height: 2rem;
+  padding-right: 1rem;
+  padding-left: 1rem;
+  border: 5px double rgb(90, 50, 20);
+  color: rgb(218, 248, 255);
+}
+.list-detail-bloc-container {
+  display: flex;
+  flex-direction: column; /* Organiser les éléments en colonne */
+  align-items: center; /* Centre horizontalement */
+  justify-content: center; /* Centre verticalement si nécessaire */
+  width: 100%;
+}
+.list-detail-bloc-container-title {
+  text-align: center;
+  color: rgb(212, 3, 3);
+}
+.list-detail-bloc-container-soustitle {
+  text-align: center;
+  color: rgb(128, 0, 32);
+}
+.list-detail-bloc-container-table {
+  width: 100%; /* Ajuste la largeur selon ton besoin */
+  max-width: 1000px; /* Évite que le tableau devienne trop large */
+  margin: auto; /* Centre le tableau */
+  table-layout: fixed; /* Permet de mieux gérer la répartition des colonnes */
+  background: rgb(245, 206, 148);
+  border-collapse: collapse;
+}
+.list-detail-bloc-container-table-thead {
+  background: rgb(150, 50, 30);
+  overflow-x: auto;
+}
+.list-detail-bloc-container-table-thead-tr {
+  height: 2rem;
+  width: 100%;
+}
+.list-detail-bloc-container-table-thead-tr-th {
+  color: rgb(245, 206, 148);
+  padding-left: 2rem;
+  padding-right: 2rem;
+  width: 100%;
+  white-space: nowrap; /* Empêche le texte de passer à la ligne */
+  text-align: left;
+}
+.list-detail-bloc-container-table-tbody {
+  background: whitesmoke;
+  overflow-x: auto;
+}
+.list-detail-bloc-container-table-tbody tr {
+  width: 2rem;
+  padding-bottom: 1rem;
+}
+.list-detail-bloc-container-table-tbody tr td {
+  padding-left: 2rem;
+  white-space: nowrap; /* Empêche le texte de passer à la ligne */
+  padding-bottom: 1rem;
+  text-align: left;
+}
+.list-detail-bloc-container-table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+.list-espace {
+  margin-bottom: 2rem;
+}
+.list-metier-fontsize {
+  font-size: 0.8rem;
+}
+.list-entete {
+  background: rgb(150, 50, 30);
+  color: burlywood;
+  height: 2rem;
+}
+.list-entete th {
+  text-align: center;
+  border-left: burlywood 2px solid;
+}
+.list-table {
+  background: rgb(245, 206, 148);
+  height: 5rem;
+}
+.list-table td {
+  border: burlywood 2px solid;
+  padding: 0.5rem;
+}
+.list-formation {
+  width: 100%;
+}
+.list-formation-entete-tr-th-type {
+  border-left: burlywood 2px solid;
+  width: 5rem;
+  text-align: center;
+}
+.list-formation-table-tr {
+  height: 5rem;
+}
+.list-formation-table-metier {
+  width: 30%;
+}
+.list-formation-table-partenaire {
+  width: 25%;
+}
+.list-capacite {
+  width: 100%;
+}
+.list-capacite-entete-tr-th {
+  padding-left: 0.5rem;
+  border-left: burlywood 2px solid;
+}
+.list-capacite-table {
+  background: burlywood;
+}
+.list-metier {
+  width: 100%;
+}
+.list-metier-entete {
+  width: 100%;
+}
+.list-metier-entete-tr-th {
+  border-left: burlywood 2px solid;
+  padding-left: 0.5rem;
+}
+.list-metier-type {
+  width: 10%;
+  padding-left: 0.5rem;
+}
+.list-partenaire {
+  width: 100%;
+}
+.list-partenaire-entete {
+  width: 100%;
+}
+.list-formateur {
+  width: 100%;
+}
+.list-formateur-entete {
+  width: 100%;
+}
+.list-type {
+  text-transform: uppercase;
+}
+.list-materiel {
+  width: 100%;
+}
+.list-materiel-entete {
+  width: 100%;
+}
+.list-activite {
+  width: 100%;
+}
+.list-activite-entete {
+  width: 100%;
+}
+
+.see-more {
+  display: none;
+  position: absolute;
+  bottom: 0;
+  right: 10px;
+  background: white;
+  color: blue;
+  cursor: pointer;
+}
+
+.modification-container-title {
+  color: rgb(212, 3, 3);
+}
+
+.modification {
+  width: 100%;
+  text-align: center;
+}
+.modification-container-form {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+.modification-container-form-bloc {
+  margin-bottom: 1rem;
+}
+.modification-container-form-bloc textarea {
+  width: 30rem;
+  padding-right: 1rem;
+  padding-left: 1rem;
+  border-radius: 2rem;
+  height: 5rem;
+}
+.modification-container-form-bloc label {
+  font-size: 1.5rem;
+}
+.modification-container-form-bloc input, .modification-container-form-bloc select {
+  width: 30rem;
+  height: 2rem;
+  padding-right: 1rem;
+  padding-left: 1rem;
+  border-radius: 2rem;
+}
+.modification-container-form-bloc select {
+  text-transform: uppercase;
+}
+.modification-container-form-bloc-flex {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+.modification-container-form-bloc-flex select {
+  width: 14rem;
+}
+.modification-container-form-bouton {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+.modification-container-form-bouton button {
+  background: rgb(1, 114, 1);
+  width: 10rem;
+  height: 2rem;
+  color: beige;
+}
+.modification-container-form-bouton a {
+  width: 10rem;
+  height: 2rem;
+  background: rgb(245, 206, 148);
+  color: rgb(60, 60, 60);
+}
+.modification-realisation {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+.modification-realisation div label {
+  font-size: 1rem;
+}
+.modification-realisation div input {
+  width: 14rem;
+}
+
+.notification {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+.notification-title {
+  margin-top: 1rem;
+  text-align: center;
+  color: rgb(212, 3, 3);
+}
+.notification-gap {
+  gap: 2rem;
+}
+.notification-gap button {
+  height: 2rem;
+  text-align: center;
+}
+.notification-info {
+  width: 12rem;
+  height: 2rem;
+  text-align: center;
+}
+.notification-content {
+  padding: 2rem;
+}
+.notification-content-flex {
+  display: flex;
+  gap: 3rem;
+}
+.notification-content-flex-info {
+  width: 4rem;
+  height: 2rem;
+  text-align: center;
+}
+
+.recherche {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+.recherche-form {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+.recherche-form-input {
+  width: 30rem;
+  height: 2rem;
+  border-radius: 1rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+.recherche-form button {
+  background: rgb(245, 206, 148);
+  width: 10rem;
+  border-radius: 1rem;
+  border-color: chocolate;
+}
+.recherche-bloc-info {
+  background: rgb(156, 79, 2);
+  width: 20rem;
+  height: 8rem;
+  margin-top: 2rem;
+  position: relative;
+}
+.recherche-bloc-info :hover {
+  background: blue;
+}
+.recherche-bloc-detail {
+  width: 20rem;
+  height: 8rem;
+  position: relative;
+}
+
+.table-listactivite-tr-th-activite, .table-listactivite-tr-th-sous, .table-listactivite-tr-th-pcop, .table-listactivite-tr-th-realise, .table-listactivite-tr-th-actencours, .table-listactivite-tr-th-produit {
+  background-color: #f4f4f4; /* Exemple : couleur de fond */
+  padding: 1rem; /* Padding */
+  text-align: center; /* Alignement du texte */
+  width: 17%;
+}
+.table-listactivite-tr-td-type {
+  text-transform: uppercase;
+}
+.table-listactivite-tr-td-activite, .table-listactivite-tr-td-activite, .table-listactivite-tr-td-sous, .table-listactivite-tr-td-produit, .table-listactivite-tr-td-pcop, .table-listactivite-tr-td-encours, .table-listactivite-tr-td-realise {
+  text-transform: lowercase; /* Tout mettre en minuscule */
+  padding: 0.5rem;
+}
+.table-listactivite-tr-td-activite::first-letter, .table-listactivite-tr-td-activite::first-letter, .table-listactivite-tr-td-sous::first-letter, .table-listactivite-tr-td-produit::first-letter, .table-listactivite-tr-td-pcop::first-letter, .table-listactivite-tr-td-encours::first-letter, .table-listactivite-tr-td-realise::first-letter {
+  text-transform: uppercase; /* La première lettre devient en majuscule */
+}
+.table-listmateriel-tr-td-type, .table-listmetier-tr-td-type {
+  text-transform: uppercase;
+}
+.table-listformateur-tr-td-nom {
+  text-transform: uppercase;
+}
+.table-listformateur-tr-td-prenom ::first-letter {
+  text-transform: uppercase;
+}
+.table-listformateur-tr-td-number {
+  text-align: center;
+  padding-left: 0;
+}
+.table-listformateur-tr-td-number ul {
+  padding: 0;
+  margin: 0;
+}
+.table-listactivite, .table-listpartenaire, .table-listcapacite, .table-listformateur, .table-listformation, .table-listobstacle, .table-listmetier, .table-listmateriel {
+  width: 100%;
+  border-collapse: collapse; /* Simplifie les bordures */
+  font-size: 0.9rem; /* Augmente légèrement la taille de la police */
+}
+.table-listactivite tr, .table-listactivite th, .table-listpartenaire tr, .table-listpartenaire th, .table-listcapacite tr, .table-listcapacite th, .table-listformateur tr, .table-listformateur th, .table-listformation tr, .table-listformation th, .table-listobstacle tr, .table-listobstacle th, .table-listmetier tr, .table-listmetier th, .table-listmateriel tr, .table-listmateriel th {
+  color: blue; /* Applique la couleur bleue aux tr et th */
+}
+.table-listactivite th, .table-listactivite td, .table-listpartenaire th, .table-listpartenaire td, .table-listcapacite th, .table-listcapacite td, .table-listformateur th, .table-listformateur td, .table-listformation th, .table-listformation td, .table-listobstacle th, .table-listobstacle td, .table-listmetier th, .table-listmetier td, .table-listmateriel th, .table-listmateriel td {
+  padding: 10px; /* Ajout d'un padding pour espacer le texte */
+  text-align: left; /* Aligne tout à gauche */
+  vertical-align: middle; /* Aligne verticalement au centre */
+  border: 1px solid #ddd; /* Bordure légère */
+}
+.table-listactivite th, .table-listpartenaire th, .table-listcapacite th, .table-listformateur th, .table-listformation th, .table-listobstacle th, .table-listmetier th, .table-listmateriel th {
+  background-color: rgb(61, 104, 49); /* Couleur de fond des en-têtes */
+  color: white;
+  text-transform: uppercase; /* Met le texte des th en majuscules */
+}
+.table-listactivite tbody tr:nth-child(even), .table-listpartenaire tbody tr:nth-child(even), .table-listcapacite tbody tr:nth-child(even), .table-listformateur tbody tr:nth-child(even), .table-listformation tbody tr:nth-child(even), .table-listobstacle tbody tr:nth-child(even), .table-listmetier tbody tr:nth-child(even), .table-listmateriel tbody tr:nth-child(even) {
+  background-color: #f2f2f2; /* Couleur alternée des lignes */
+}
+.table-listactivite tbody tr:hover, .table-listpartenaire tbody tr:hover, .table-listcapacite tbody tr:hover, .table-listformateur tbody tr:hover, .table-listformation tbody tr:hover, .table-listobstacle tbody tr:hover, .table-listmetier tbody tr:hover, .table-listmateriel tbody tr:hover {
+  background-color: #ddd; /* Changement de couleur au survol */
+}
+.table-listactivite td, .table-listpartenaire td, .table-listcapacite td, .table-listformateur td, .table-listformation td, .table-listobstacle td, .table-listmetier td, .table-listmateriel td {
+  font-size: 0.9rem;
+  word-wrap: break-word; /* Permet aux mots longs de se couper et éviter le débordement */
+  padding: 0.5rem; /* Padding ajusté */
+  color: black;
+}
+.table-listactivite-tr-td, .table-listpartenaire-tr-td, .table-listcapacite-tr-td, .table-listformateur-tr-td, .table-listformation-tr-td, .table-listobstacle-tr-td, .table-listmetier-tr-td, .table-listmateriel-tr-td {
+  text-transform: lowercase; /* Met tout en minuscules */
+}
+.table-listactivite-tr-td::first-letter, .table-listpartenaire-tr-td::first-letter, .table-listcapacite-tr-td::first-letter, .table-listformateur-tr-td::first-letter, .table-listformation-tr-td::first-letter, .table-listobstacle-tr-td::first-letter, .table-listmetier-tr-td::first-letter, .table-listmateriel-tr-td::first-letter {
+  text-transform: uppercase; /* Met la première lettre en majuscule */
+}
+.table-listobstacle-tr-td, .table-listmetier-tr-td {
+  word-wrap: break-word; /* Casse les mots trop longs */
+  white-space: normal !important; /* Permet au texte de se répartir sur plusieurs lignes */
+  overflow-wrap: break-word; /* Assure que les mots longs se coupent */
+  max-width: 300px; /* Fixe une largeur max pour éviter l'étirement */
+  text-align: justify; /* Justifie le texte pour un meilleur rendu */
+}
+.table-listobstacle, .table-listmetier {
+  width: 100%;
+  table-layout: fixed; /* Garde la structure du tableau */
+  border-collapse: collapse; /* Améliore l'affichage des bordures */
+}
+
+.link-etablissement {
+  color: red;
+}
+
+@media (max-width: 840px) {
+  * {
+    font-size: 90%;
+  }
+  .list-detail {
+    flex-direction: column;
+  }
+  .list-detail-nav {
+    padding: 0;
+    width: 100%;
+    height: auto;
+    position: fixed;
+    padding-bottom: 1rem;
+  }
+  .list-detail-nav-profil {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+  }
+  .list-detail-nav-profil-link {
+    color: brown;
+  }
+  .list-detail-nav-profil a:hover {
+    color: coral;
+  }
+  .list-detail-nav-list {
+    display: flex;
+    padding-left: 0;
+    padding-right: 0;
+    margin-top: 1rem;
+    justify-content: center;
+    font-size: 80%;
+  }
+  .list-detail-nav-list-item {
+    margin-bottom: 0;
+    height: 1rem;
+    justify-content: center;
+    border: 0.5px double beige;
+    margin-left: 0.2rem;
+    text-align: center;
+  }
+  .list-detail-nav-list-detail-bloc-container-table {
+    width: 100%; /* Ajuste la largeur selon ton besoin */
+    max-width: 1000px; /* Évite que la table soit trop large */
+    border-collapse: collapse;
+    margin: 20px auto;
+  }
+  .list-detail-nav-ul {
+    display: flex;
+  }
+  .list-detail-bloc {
+    height: 100vh;
+  }
+  .list-detail-bloc-container-table-container {
+    overflow-x: auto;
+    display: block;
+  }
+  .list-detail-bloc-btninsert a {
+    height: 1.5rem;
+  }
+  .footer {
+    height: 2rem;
+    font-size: 50%;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}
+@media (min-width: 1025px) {
+  html {
+    font-size: 97.5%;
+  }
+}
+@media (min-width: 1440px) {
+  html {
+    font-size: 200%;
+  }
+  .nav-prifile {
+    width: 100px;
+  }
+}
+@media (min-width: 1350px) {
+  .list-detail-bloc {
+    width: 100%;
+  }
+}
+.profile-btn:hover {
+  opacity: 0.9;
+}
+
+/*# sourceMappingURL=style.css.map */

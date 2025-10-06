@@ -1,0 +1,61 @@
+
+
+.inscription{
+    margin: 0;
+    padding: 0;
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: url(../image/fond2.jpg) no-repeat center center/cover;
+    background-size: cover;
+  
+    &-container{
+        position: absolute;
+        width: 100%;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.8); /* Noir semi-transparent */
+        color: whitesmoke;
+        display: flex;
+        justify-content: center; /* Centre horizontalement */
+        align-items: center; /* Centre verticalement */
+        
+        &-page{
+            background: rgba(255, 255, 255, 0.1); /* Effet vitre */
+            backdrop-filter: blur(10px); /* Flou pour l'effet verre */
+            padding: 2rem;
+            border-radius: 15px;
+            // box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 500px; /* Évite que le formulaire soit trop large */
+            text-align: center;
+            &-form{
+                &-detail{
+                    &-alert{
+                        background-color: #f8d7da;
+                        color: #721c24;
+                        border: 1px solid #f5c6cb;
+                        margin-top: .5rem;
+                        margin-bottom: 0.5rem;
+                        border-radius: 5rem;
+                    }
+                    & button{
+                        background: rgb(15, 44, 3);
+                        width: 8rem;
+                        color: whitesmoke;
+                        border-radius: 5rem;
+                    }
+                    & a{
+                        color: yellowgreen;
+                    }
+                    & input{
+                        border-radius: 5rem;
+                    }
+                }
+            }
+        }
+       
+      
+        
+    }
+}

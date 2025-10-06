@@ -1,0 +1,59 @@
+ //    fr.nom_formateur,
+            //    fr.prenom_formateur,
+            //    fr.im,
+            //    fr.genre,
+            //    fr.diplome,
+            //    fr.matiere,
+            //    fr.specialite,
+            //    fr.orange,
+            //    fr.airtel,
+            //    fr.telma,
+            //    fr.volumehoraire,
+            //    fn.id_formation,
+            //    fn.metier,
+            //    fn.type_formation,
+            //    fn.effectif_apprenants,
+            //    ma.id_materiel,
+            //    ma.type_materiel,
+            //    ma.designation_materiel,
+            //    ma.specification_technique_materiel,
+            //    ma.unite_materiel,
+            //    ma.quantite_materiel,
+            //    ma.etat_materiel,
+            //    ma.observations_materiel,
+            //    me.id_metierporteur,
+            //    me.typeformation1,
+            //    me.typeformation2,
+            //    me.nouveaumetier,
+            //    me.motif,
+            //    me.prevision,
+            //    me.infrastructure,
+            //    me.agrement,
+            //    me.formateur,
+            //    me.materiel,
+            //    o.id_obstacle,
+            //    o.probleme,
+            //    o.solution,
+            //    p.id_partenaire,
+            //    p.nom_partenaire,
+            //    p.intitule_partenaire,
+            //    p.objectif_partenaire,
+            //    p.duree_partenaire,
+            //    p.debut_partenaire,
+            //    p.fin_partenaire,
+            //    p.app,
+            //    p.realisation,
+            //    p.actencours,
+            //    p.prevision
+
+
+             // INNER JOIN formateur AS fr ON e.id_etablissement = fr.id_etablissement
+            // INNER JOIN formation AS fn ON e.id_etablissement = fn.id_etablissement
+            // INNER JOIN materiels AS ma ON e.id_etablissement = ma.id_etablissement
+            // INNER JOIN metierporteur AS me ON e.id_etablissement = me.id_etablissement
+            // INNER JOIN obstacles AS o ON e.id_etablissement = o.id_etablissement
+            // INNER JOIN partenaire AS p ON e.id_etablissement = p.id_etablissement
+
+
+            <?php if (!empty($activite)): ?>
+                        <?php foreach ($activite as $activites): ?>

@@ -1,0 +1,27 @@
+@mixin background($bg,$w,$h){
+    background: $bg;
+    width: $w;
+    height: $h;
+}
+
+@mixin pl ($pl){
+    padding-left: $pl;
+}
+
+@mixin pr ($pr){
+    padding-right: $pr;
+}
+
+@mixin pt ($pt){
+    padding-top: $pt;
+}
+
+@mixin pb ($pb){
+    padding-bottom: $pb;
+}
+
+@mixin d-flex($justify,$align){
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}

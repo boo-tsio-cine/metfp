@@ -1,0 +1,439 @@
+
+.list{
+    @include background($fondprimary,auto, auto);
+    @include pt(1rem);
+    @include pr(2rem);
+    @include pl(2rem);
+
+   
+  
+    &-etablissement{
+        @include pr(2rem);
+        @include pl(2rem);
+        @include pt(2rem);
+        @include pb(2rem);
+    
+    
+        &-lien{
+          @include d-flex(flex-end, center);
+            &-insert{
+                @include background($btnsecondary,auto,2rem);
+                @include pr(1rem);
+                @include pl(1rem);
+                border: 5px double rgb(31, 99, 0);
+                color :rgb(218, 248, 255)
+
+                
+                
+            }
+            & a:hover{
+                color: red;
+            }
+        }
+        &-title{
+            color : $titleprimary;
+            text-align: center;
+        }
+        &-section{
+            
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            @include pb(2rem);
+            &-table{
+            
+                margin-top: 2rem;
+                
+                // border-spacing: 10px; /* Ajuste l'espacement entre les colonnes */
+                @include pl(2rem);
+                @include pr(2rem);
+
+                
+                &-thead{
+                    background: $bgentetetable1;
+                    color:$colorentetetable1;
+                    height: 2rem;
+    
+                    &-tr{
+                    
+                      &-th{
+                      
+                          &-region{
+                            @include pl(2rem);
+                            // @include pr(2rem);
+                              width: 20rem;
+                          }
+                          &-type{
+                              width: 5rem;
+                          }
+                          &-lieu{
+                              width: 20rem;
+                              @include pl(2rem);
+                            //   @include pr(2rem);
+                          }
+                          &-param{
+                            // @include pl(2rem);
+                            @include pr(2rem);
+                              width: 5rem;
+                          }
+                      }  
+                    }
+                }
+                &-tbody{
+                    background:$fondtable;
+                    height: 2rem;
+                    &-type{
+                        
+                        color: red;
+                    }
+
+                    &-td{
+                        @include pl(2rem);
+                        @include pr(2rem);
+                        color: $texttable;
+                        text-transform: lowercase;
+                        & a{
+                            color:rgb(70, 90, 110);
+                           
+                            &:hover{
+                                color : rgb(85, 107, 47);
+                            }
+
+                            &::first-letter{
+                                text-transform: uppercase;
+                            }
+
+
+                        }
+
+                        &-form{
+                            & a{
+                                color:$btnmodif;
+                            }
+                            & a:hover{
+                                color: rgb(178, 34, 34);
+                            }
+                        }
+                        
+
+
+                    }
+                    & td::first-letter{
+                        text-transform: uppercase;
+                    }
+
+                   
+                }
+            }
+
+        }
+    }
+
+    &-detail{
+        // background: $fondprimary;
+        // background: $colorentetetable1;
+
+        // display: flex;
+        // gap: 1.5rem;
+        
+        &-nav{
+            // padding: 2rem;
+            background: $fondtable;
+            height: auto;
+            @include pt(1rem);
+            @include pr(2rem);
+            @include pl(2rem);
+            width: 100%;
+            position: fixed;   
+            &-profil{
+                color: brown;
+                text-align: center;
+
+                &-link{
+                    color: brown;
+                }
+
+                & a:hover{
+                    color: coral;
+                }
+            }
+
+            &-list{
+                margin-top: 2rem;
+                
+                & a{
+                    
+                    color : rgb(40, 80, 120);
+                }
+                &-item{
+                    margin-bottom: 1rem;
+                    border-style: outset ;
+                    border-color: $fondprimary;
+                    width: 4rem;
+                }
+            }
+            &-retour{
+                background: $btn;
+                border: double 3px rgb(255, 174, 0);
+                width: 5rem;
+                border-radius: .5rem;
+            }
+
+        }
+        &-bloc{
+            // background: navajowhite;
+            width: 100%;
+            @include pt(8rem);
+            @include pb(2rem);
+
+            &-btninsert{
+                @include d-flex(flex-end,center);
+                // width: 10rem;    
+                margin-right: 2rem;
+                // text-align: center;
+
+                & a{
+                    background: $btn;
+                    height: 2rem;
+                
+                    
+                    @include pr(1rem);
+                    @include pl(1rem);
+                    border: 5px double $btnmodif;
+                    color :rgb(218, 248, 255)
+                }
+            }
+
+            &-container{
+                display: flex; 
+                flex-direction: column; /* Organiser les éléments en colonne */
+                align-items: center; /* Centre horizontalement */
+                justify-content: center; /* Centre verticalement si nécessaire */
+                width: 100%;
+                &-title{
+                    text-align: center;
+                    color: $titleprimary;
+                }
+                &-soustitle{
+                    text-align: center;
+                    color: $titlesecond;
+
+                }
+                &-table{
+                    width: 100%; /* Ajuste la largeur selon ton besoin */
+                    max-width: 1000px; /* Évite que le tableau devienne trop large */
+                    margin: auto; /* Centre le tableau */
+                    table-layout: fixed; /* Permet de mieux gérer la répartition des colonnes */
+                    // background: #000;
+                    background: $colorentetetable1;
+                    border-collapse: collapse;
+                //     width: 100%; /* Ajuste la largeur selon ton besoin */
+                //     max-width: 1000px; /* Évite que la table soit trop large */
+                //     border-collapse: collapse;
+                //    width: 100%;
+                  
+                    &-thead{
+                        background: $entetetablemodif;
+                        overflow-x: auto; 
+                        &-tr{
+                            height: 2rem;
+                            width: 100%;
+                         
+                            &-th{
+                                color: $colorentetetable1;
+                                @include pl(2rem);
+                                @include pr(2rem);
+                                width: 100%;
+                                white-space: nowrap; /* Empêche le texte de passer à la ligne */
+                                text-align: left;
+
+                                
+
+                            }
+                        }
+                    }
+
+                    &-tbody{
+                        background: whitesmoke;
+                        overflow-x: auto; 
+                        & tr{
+                            width: 2rem;
+                            @include pb(1rem);
+                           
+                            & td{
+                                @include pl(2rem);
+                                white-space: nowrap; /* Empêche le texte de passer à la ligne */
+                                @include pb(1rem);
+                                text-align: left;
+
+                            }
+                        }
+                    }
+
+                    &-container{
+                        width: 100%;
+                        overflow-x: auto;
+                    }
+                }
+            }
+
+        }
+
+    }
+
+    &-espace{
+        margin-bottom: 2rem;
+    }
+    
+
+
+
+    &-metier{
+        &-fontsize{
+            font-size: .8rem;
+
+        }
+    }
+
+
+    &-debut{
+        // background: #000;
+        // width: 6rem;
+    }
+
+    &-entete{
+        background: $entetetablemodif;
+        color: burlywood;
+        height: 2rem;
+        & th{
+            text-align: center;
+
+            border-left: burlywood 2px solid;
+            
+        }
+    }
+
+    &-table{
+        background: $fondtable;
+        height: 5rem;
+        & td{
+            border: burlywood 2px solid;
+            padding: .5rem;
+
+        }
+    }
+
+    &-formation{
+        width: 100%;
+
+        &-entete{
+            
+
+            &-tr{
+                &-th{
+                   &-type{
+                    border-left: burlywood 2px solid;
+
+                        width: 5rem;
+                        text-align: center;
+                    }
+                }
+            }
+        }
+        &-table{
+            &-tr{
+                height: 5rem;
+                &-td{
+                   
+                    
+                }
+            }
+            &-metier{
+                width: 30%;
+              
+            }
+            &-partenaire{
+                width: 25%;
+            }
+        }
+        
+    }
+
+    &-capacite{
+        width: 100%;
+        &-entete{
+            
+            &-tr{
+                
+                &-th{
+                    padding-left: .5rem;
+                    border-left: burlywood 2px solid;
+                }
+            }
+        }
+        &-table{
+            background: burlywood;
+        }
+    }
+
+    &-metier{
+        width: 100%;
+        &-entete{
+            width: 100%;
+            &-tr{
+                &-th{
+                    border-left: burlywood 2px solid;
+                    padding-left: 0.5rem;
+                }
+            }
+        }
+        &-type{
+            width: 10%;
+            padding-left: 0.5rem;
+        }
+    }
+
+    &-partenaire{
+        width: 100%;
+        &-entete{
+            width: 100%;
+        }
+
+    }
+
+    &-formateur{
+        width: 100%;
+        &-entete{
+            width: 100%;
+            // background: yellow;
+        }
+    }
+
+    &-type{
+        text-transform: uppercase;
+    }
+
+    &-materiel{
+        width: 100%;
+        &-entete{
+            width: 100%;
+            // background: yellow;
+        }
+    }
+
+    &-activite{
+        width: 100%;
+        &-entete{
+            width: 100%;
+        }
+    }
+}
+.see-more {
+    display: none;
+    position: absolute;
+    bottom: 0;
+    right: 10px;
+    background: white;
+    color: blue;
+    cursor: pointer;
+}

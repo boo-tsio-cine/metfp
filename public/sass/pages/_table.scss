@@ -1,0 +1,127 @@
+.table{
+    &-listactivite {
+      
+        &-tr-th-activite,
+        &-tr-th-sous,
+        &-tr-th-pcop,
+        &-tr-th-realise,
+        &-tr-th-actencours,&-tr-th-produit  {
+            // Appliquer une mise en minuscule à tout le texte
+            background-color: #f4f4f4; /* Exemple : couleur de fond */
+            padding: 1rem;  /* Padding */
+            text-align: center;  /* Alignement du texte */
+            width: 17%;
+        }
+    
+       
+    
+        &-tr-td-type{
+            text-transform: uppercase;
+        }
+        &-tr-td-activite ,&-tr-td-activite, &-tr-td-sous,&-tr-td-produit, &-tr-td-pcop, &-tr-td-encours, &-tr-td-realise{
+            text-transform: lowercase;  /* Tout mettre en minuscule */
+            padding: 0.5rem;
+            &::first-letter {
+                text-transform: uppercase;  /* La première lettre devient en majuscule */
+            }
+        }
+    
+     
+    }
+    
+    &-listmateriel, &-listmetier{
+        &-tr-td-type{
+            text-transform: uppercase;
+        }
+    }
+
+    &-listformateur-tr-td{
+        &-nom{
+            text-transform: uppercase;
+        }
+        &-prenom{
+            & ::first-letter{
+                text-transform: uppercase;
+
+            }
+        }
+        &-number{
+            text-align: center;
+            padding-left: 0;
+            & ul{
+                padding: 0;
+                margin: 0;
+            }
+        }
+    }
+
+    &-listactivite, &-listpartenaire, &-listcapacite, &-listformateur, &-listformation, &-listobstacle, &-listmetier, &-listmateriel{
+        width: 100%;
+        border-collapse: collapse;  /* Simplifie les bordures */
+        font-size: 0.9rem;  /* Augmente légèrement la taille de la police */
+    
+        tr, th {
+            color: blue; /* Applique la couleur bleue aux tr et th */
+        }
+    
+        th, td {
+            padding: 10px; /* Ajout d'un padding pour espacer le texte */
+            text-align: left;  /* Aligne tout à gauche */
+            vertical-align: middle; /* Aligne verticalement au centre */
+            border: 1px solid #ddd;  /* Bordure légère */
+        }
+    
+        th {
+            background-color: rgb(61, 104, 49);  /* Couleur de fond des en-têtes */
+            color: white;
+            text-transform: uppercase; /* Met le texte des th en majuscules */
+        }
+    
+        tbody tr:nth-child(even) {
+            background-color: #f2f2f2;  /* Couleur alternée des lignes */
+        }
+    
+        tbody tr:hover {
+            background-color: #ddd;  /* Changement de couleur au survol */
+        }
+    
+        td {
+            font-size: 0.9rem;
+            word-wrap: break-word; /* Permet aux mots longs de se couper et éviter le débordement */
+            padding: .5rem; /* Padding ajusté */
+            color: black;
+         
+        }
+    
+        &-tr-td {
+
+                text-transform: lowercase; /* Met tout en minuscules */
+    
+                &::first-letter {
+                    text-transform: uppercase; /* Met la première lettre en majuscule */
+                }
+            
+
+        }
+    }
+
+    &-listobstacle-tr-td, &-listmetier-tr-td {
+        word-wrap: break-word; /* Casse les mots trop longs */
+        white-space: normal !important; /* Permet au texte de se répartir sur plusieurs lignes */
+        overflow-wrap: break-word; /* Assure que les mots longs se coupent */
+        max-width: 300px; /* Fixe une largeur max pour éviter l'étirement */
+        text-align: justify; /* Justifie le texte pour un meilleur rendu */
+    }
+    &-listobstacle, &-listmetier {
+        width: 100%;
+        table-layout: fixed; /* Garde la structure du tableau */
+        border-collapse: collapse; /* Améliore l'affichage des bordures */
+    }
+    
+    
+    
+}
+
+.link-etablissement{
+    color: red;
+}

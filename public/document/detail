@@ -1,0 +1,368 @@
+<?php
+// Affichage du titre de l'établissement
+$titre = "Détail {$post['lieu_etablissement']}";
+require_once 'views/layouts/header.php';
+
+?>
+
+   <!-- Capacités d'accueil -->
+   <div class="capacitedaccueil mt-1">
+            <details>
+                <summary><h3>Les capacités d'accueil</h3></summary>
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Nom de la salle</th>
+                            <th>Utilisation</th>
+                            <th>Hauteur (m)</th>
+                            <th>Longueur (m)</th>
+                            <th>Largeur (m)</th>
+                            <th>État</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Vérifier et afficher les capacités d'accueil -->
+                        <?php
+                        $capacites_accueil = array_filter($detail, function($item) {
+                            return isset($item['id_capacite']);
+                        });
+                        
+                        // Supprimer les doublons basés sur 'nom_salle'
+                        $unique_capacites = [];
+                        foreach ($capacites_accueil as $capacite) {
+                            // Vérifiez si la salle est déjà présente dans le tableau des salles uniques
+                            if (!in_array($capacite['nom_salle'], array_column($unique_capacites, 'nom_salle'))) {
+                                $unique_capacites[] = $capacite;
+                            }
+                        }
+
+                        if (!empty($unique_capacites)): ?>
+                            <?php foreach ($unique_capacites as $capacite): ?>
+                                <tr>
+                                    <td><?php echo htmlspecialchars($capacite['nom_salle'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($capacite['utilisation_salle'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($capacite['hauteur_salle'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($capacite['longueur_salle'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($capacite['largeur_salle'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($capacite['etat'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <tr><td colspan="6">Aucune capacité d'accueil disponible.</td></tr>
+                        <?php endif; ?>
+                    </tbody>
+
+                </table>
+            </details>
+        </div>
+
+  
+        <!-- Activité -->
+        <div class="activites mt-5">
+             <details>
+                <summary><h3>Les activités proposées</h3></summary>
+                
+           
+                
+                <table class="table table-bordered">
+                    <thead>
+                        <tr class="table-listactivite-tr">
+                            <th>Type</th>
+                            <th>Activité</th>
+                            <th>Sous activité</thclass=>
+                            <th>Produit</thclass=>
+                            <th>Compte</thclass=>
+                            <th>Libellé PCOP</thclass=>
+                            <th>Montant</ths=>
+                            <th>Réalisé</thss=>
+                            <th>En cours</th>
+                        
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php
+                        // Filtrer les activités avec un 'id_activite' défini
+                        $activite = array_filter($detail, function($item) {
+                            return isset($item['id_activite']);
+                        });
+
+                        // Supprimer les doublons, en combinant plusieurs champs comme clé (ici 'type_activite' et 'activite')
+                        $unique_activites = [];
+                        foreach ($activite as $activites) {
+                            // Créez une clé unique en combinant plusieurs valeurs, par exemple 'type_activite' et 'activite'
+                            $key = $activites['type_activite'] . $activites['activite']; // Vous pouvez ajouter plus de champs si nécessaire
+                            if (!isset($unique_activites[$key])) {
+                                $unique_activites[$key] = $activites;
+                            }
+                        }
+
+                        // Vérifier si le tableau unique n'est pas vide
+                        if (!empty($unique_activites)): ?>
+                            <?php foreach ($unique_activites as $activites): ?>
+                                <tr>
+                                    <td><?php echo htmlspecialchars($activites['type_activite'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($activites['activite'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($activites['sous_activite'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($activites['produit'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($activites['compte'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($activites['libelle_pcop'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($activites['montant'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($activites['realise'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($activites['encours'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <tr><td colspan="9">Aucune activité disponible.</td></tr>
+                        <?php endif; ?>
+                    </tbody>
+
+                </table>
+            </details>
+        
+        </div>
+
+        <!-- Formateur -->
+        <div class="formateur mt-5">
+            <details>
+                <summary><h3>Formateurs</h3></summary>
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Prénom</th>
+                            <th>IM</th>
+                            <th>Genre</th>
+                            <th>Diplôme</th>
+                            <th>Matière</th>
+                            <th>Spécialité</th>
+                            <th>Orange</th>
+                            <th>Airtel</th>
+                            <th>Telma</th>
+                            <th>Volume Horaire</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php
+                        // Filtrer les formateurs avec un 'id_formateur' défini
+                        $formateurs = array_filter($detail, function($item) {
+                            return isset($item['id_formateur']);
+                        });
+
+                        // Supprimer les doublons basés sur 'nom_formateur' et 'prenom_formateur'
+                        $unique_formateurs = [];
+                        foreach ($formateurs as $formateur) {
+                            // Crée une clé unique en combinant 'nom_formateur' et 'prenom_formateur'
+                            $key = $formateur['nom_formateur'] . $formateur['prenom_formateur']; // Vous pouvez ajouter plus de champs si nécessaire
+                            if (!isset($unique_formateurs[$key])) {
+                                $unique_formateurs[$key] = $formateur;
+                            }
+                        }
+
+                        // Vérifier si le tableau des formateurs uniques n'est pas vide
+                        if (!empty($unique_formateurs)): ?>
+                            <?php foreach ($unique_formateurs as $formateur): ?>
+                                <tr>
+                                    <td><?php echo htmlspecialchars($formateur['nom_formateur'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($formateur['prenom_formateur'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($formateur['im'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($formateur['genre'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo html_entity_decode($formateur['diplome'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($formateur['matiere'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($formateur['specialite'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($formateur['orange'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($formateur['airtel'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($formateur['telma'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($formateur['volumehoraire'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <tr><td colspan="11">Aucun formateur trouvé.</td></tr>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+
+            </details>
+            
+        </div>
+
+        <!-- Formation -->
+        <div class="formation mt-5">
+            <details>
+                <summary><h3>Formation</h3></summary>
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Type de formation</th>
+                            <th>Métier</th>
+                            <th>Effectifs des apprenants</th>
+                            
+                           
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php
+                        // Filtrer les formateurs avec un 'id_formateur' défini
+                        $formations = array_filter($detail, function($item) {
+                            return isset($item['id_formation']);
+                        });
+
+                        // Supprimer les doublons basés sur 'nom_formateur' et 'prenom_formateur'
+                        $unique_formations = [];
+                        foreach ($formations as $formation) {
+                            // Crée une clé unique en combinant 'nom_formateur' et 'prenom_formateur'
+                            $key = $formation['type_formation'] . $formation['metier']; // Vous pouvez ajouter plus de champs si nécessaire
+                            if (!isset($unique_formations[$key])) {
+                                $unique_formations[$key] = $formation;
+                            }
+                        }
+
+                        // Vérifier si le tableau des formateurs uniques n'est pas vide
+                        if (!empty($unique_formations)): ?>
+                            <?php foreach ($unique_formations as $formation): ?>
+                                <tr>
+                                    <td><?php echo htmlspecialchars($formation['type_formation'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($formation['metier'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($formation['effectif_apprenants'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                  
+                                </tr>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <tr><td colspan="11">Aucun formation trouvé.</td></tr>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+
+            </details>
+            
+        </div>
+
+        <!-- Metier porteur -->
+        <div class="metier mt-5">
+            <details>
+                <summary><h3>Metier porteur</h3></summary>
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Type de formation</th>
+                            <th>Métier</th>
+                            <th>Nouveau métier</th>
+                            <th>Motif</th>
+                            <th>Prévision</th>
+                            <th>Infrastructure</th>
+                            <th>agrement</th>
+                            <th>Formateur</th>
+                            <th>Matériel</th>
+                            
+                            
+                           
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php
+                        // Filtrer les formateurs avec un 'id_formateur' défini
+                        $metiers = array_filter($detail, function($item) {
+                            return isset($item['id_metierporteur']);
+                        });
+
+                        // Supprimer les doublons basés sur 'nom_formateur' et 'prenom_formateur'
+                        $unique_metiers = [];
+                        foreach ($metiers as $metier) {
+                            // Crée une clé unique en combinant 'nom_formateur' et 'prenom_formateur'
+                            $key = $metier['type_formation1'] . $metier['metier']; // Vous pouvez ajouter plus de champs si nécessaire
+                            if (!isset($unique_metiers[$key])) {
+                                $unique_metiers[$key] = $metier;
+                            }
+                        }
+
+                        // Vérifier si le tableau des formateurs uniques n'est pas vide
+                        if (!empty($unique_metiers)): ?>
+                            <?php foreach ($unique_metiers as $metier): ?>
+                                <tr>
+                                    <td><?php echo htmlspecialchars($metier['typeformation1'], ENT_QUOTES, 'UTF-8')?></td>
+                                    <td><?php echo htmlspecialchars($metier['metier'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($metier['nouveaumetier'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($metier['motif'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($metier['prévision'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($metier['infrastructure'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($metier['agrement'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($metier['formateur'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($metier['materiel'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                  
+                                </tr>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <tr><td colspan="11">Aucun metier porteur  trouvé.</td></tr>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+
+            </details>
+            
+        </div>
+
+        <!--Materiel  -->
+        <div class="materiel mt-5">
+            <details>
+                <summary><h3>Matériel</h3></summary>
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Type de materiel</th>
+                            <th>Désignation</th>
+                            <th>Spécification technique</th>
+                            <th>Unité</th>
+                            <th>Quantité</th>
+                            <th>Etat</th>
+                            <th>Observation</th>
+                           
+                            
+                           
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php
+                        // Filtrer les formateurs avec un 'id_formateur' défini
+                        $materiels = array_filter($detail, function($item) {
+                            return isset($item['id_materiel']);
+                        });
+
+                        // Supprimer les doublons basés sur 'nom_formateur' et 'prenom_formateur'
+                        $unique_materiels = [];
+                        foreach ($materiels as $materiel) {
+                            
+                            $key = $materiel['type_materiel'] . $materiel['designation_materiel']; // Vous pouvez ajouter plus de champs si nécessaire
+                            if (!isset($unique_materiels[$key])) {
+                                $unique_materiels[$key] = $materiel;
+                            }
+                        }
+
+                        // Vérifier si le tableau des formateurs uniques n'est pas vide
+                        if (!empty($unique_materiels)): ?>
+                            <?php foreach ($unique_materiels as $materiel): ?>
+                                <tr>
+                                    <td><?php echo htmlspecialchars($materiel['type_materiel'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($materiel['designation_materiel'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($materiel['specification_technique_materiel'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($materiel['unite_materiel'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($materiel['quantite_materiel'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($materiel['etat_materiel'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                    <td><?php echo htmlspecialchars($materiel['observation_materiel'], ENT_QUOTES, 'UTF-8'); ?></td>
+
+                                  
+                                </tr>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <tr><td colspan="11">Aucun materiel trouvé.</td></tr>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+
+            </details>
+            
+        </div>
+
+<?php
+else:
+    echo "<p>Il y avait des données manquantes sur cet établissement.</p>";
+endif;
+?>

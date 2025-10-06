@@ -1,0 +1,22 @@
+@media(min-width: 1025px) {
+    html {font-size: 97.5%;}
+}
+@media(min-width: 1440px) {
+    html {font-size: 200%;}
+    .nav-prifile {
+        width: 100px;
+    }
+}
+
+@media(min-width:1350px){
+    *{
+        // font-size: 150%;
+    }
+    .list{
+        &-detail{
+            &-bloc{
+                width: 100%;
+            }
+        }
+    }
+}

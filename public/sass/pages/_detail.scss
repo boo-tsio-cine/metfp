@@ -1,0 +1,70 @@
+.detail {
+    &-entete{
+        text-align : center;
+        color : $titleprimary
+    }
+    &-espace{
+        margin-bottom: 1rem;
+    }
+    &-para{
+        margin-left: 10rem;
+        margin-right: 10rem;
+        &-miniscule, &-salle{
+            text-transform: lowercase;
+        }
+        &-majuscule{
+
+            text-transform: uppercase;
+        }
+        &-nom, &-typeactivite{
+            text-transform: uppercase;
+        }
+        &-prenom{
+            text-transform: capitalize;
+            &::first-letter{
+                // text-transform: uppercase;
+            }
+        }
+        
+    }
+    &-title{
+        color:$titlesecond;
+        text-decoration: underline;
+        margin-left: 5rem;
+    }
+
+    &-region{
+        width: 60%; /* Largeur de la table */
+        margin: 50px auto; /* Centre la table horizontalement */
+        border-collapse: collapse;
+        background-color: $fondtable ;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); /* Ombre légère */
+        border-radius: 8px;
+        overflow: hidden;
+
+        & th, & td{
+            border: 1px solid $fondtable;
+            padding: 12px;
+            text-align: center;
+        }
+
+        & thead {
+            background-color: $entetetablemodif ; /* Bleu vif */
+            color: white;
+            font-weight: bold;
+        }
+
+        & tbody tr:nth-child(even) {
+            background-color: $fondtable /* Lignes alternées */
+        }
+
+        // tbody tr:hover {
+        //     background-color: #ddd; /* Effet hover */
+        // }
+
+        &-title{
+            text-align: center;
+            color: $titleprimary;
+        }
+    }
+}

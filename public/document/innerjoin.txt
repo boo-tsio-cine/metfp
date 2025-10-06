@@ -1,0 +1,274 @@
+//INNER JOIN
+Bien sûr ! Je vais reformuler la méthode Detail en tenant compte de ce que nous avons discuté précédemment, notamment l'accès aux données imbriquées dans le tableau retourné par fetchAll().
+
+Voici la version mise à jour de la méthode Detail :
+
+php
+Copier le code
+public function Detail($id)
+{
+    // Préparer la requête SQL
+    $detail = $this->Db->prepare('
+        SELECT 
+            t.region_id,
+            t.etablissement_id,
+            t.desc,  
+            e.id_etablissement,
+            e.id_region,
+            e.type_etablissement,
+            e.lieu_etablissement
+        FROM etablissement AS e
+        INNER JOIN test AS t ON e.id_etablissement = t.etablissement_id
+        WHERE e.id_etablissement = :id
+    ');
+
+    // Exécuter la requête avec la valeur de $id
+    $detail->execute([':id' => $id]);
+
+    // Récupérer le résultat sous forme de tableau associatif
+    $data = $detail->fetchAll();
+
+    // Si des résultats sont trouvés, on retourne les résultats sous forme de tableau
+    if ($data) {
+        return $data[0];  // Retourner seulement le premier élément du tableau, puisque c'est un seul résultat
+    } else {
+        return null;  // Si aucune donnée n'est trouvée, retourner null
+    }
+}
+Explications des modifications :
+Accès aux résultats :
+
+La méthode fetchAll() retourne un tableau, même si tu t'attends à un seul résultat. Comme tu souhaites récupérer uniquement le premier résultat de la requête (puisque l'ID est unique), je retourne simplement le premier élément du tableau avec $data[0].
+Vérification de la présence de résultats :
+
+Si la requête retourne des résultats, on retourne le premier élément du tableau $data[0], qui contient les informations que tu veux.
+Si la requête ne retourne aucune donnée, on retourne null pour signaler qu'aucune information n'a été trouvée.
+Utilisation de cette méthode dans ton contrôleur :
+Dans ton contrôleur, lorsque tu récupères les données de détail, tu devras maintenant utiliser cette méthode en tenant compte du fait que Detail($id) renverra un tableau simple (pas un tableau imbriqué). Voici comment tu pourrais ajuster ton code du contrôleur :
+
+php
+Copier le code
+public function detail()
+{
+    // Vérifier si l'id est passé dans l'URL
+    $idEtablissement = isset($_GET['id']) ? intval($_GET['id']) : 0;
+
+    // Si l'ID est valide, récupérer les informations de l'établissement et ses capacités
+    if ($idEtablissement > 0) {
+        $post = $this->post->findById($idEtablissement);  // Récupérer l'établissement par son ID
+        $activite = $this->post->Detail($idEtablissement);  // Récupérer les données de détail
+    }
+
+    // Vérifier si les données sont valides avant de les passer à la vue
+    if (isset($post) && isset($activite)) {
+        // Passer les données à la vue
+        require_once 'views/post/detail.php';
+    } else {
+        // Si les données sont invalides, rediriger ou afficher un message d'erreur
+        echo "Données non trouvées pour cet établissement.";
+    }
+}
+Mise à jour de la vue :
+Assure-toi que dans ta vue, tu accèdes aux bonnes clés du tableau $activite, car maintenant tu ne travailles plus avec un tableau imbriqué, mais avec un tableau simple pour les détails de l'établissement.
+
+php
+Copier le code
+<?php if (isset($post) && isset($activite)): ?>
+    <h1>Détails de l'Établissement</h1>
+    <div class="etablissement" style="color:black">
+        <h2><?= htmlspecialchars($post['type_etablissement'] ?? 'Non renseigné') ?></h2>
+        <h2><?= htmlspecialchars($post['id_etablissement'] ?? 'Non renseigné') ?></h2>
+        <p>ID Région : <?= htmlspecialchars($post['id_region'] ?? 'Non renseigné') ?></p>
+        <p>Desc : <?= htmlspecialchars($activite['desc'] ?? 'Non renseigné') ?></p>  <!-- Accès à la clé 'desc' directement -->
+        <p>Nom Région : <?= htmlspecialchars($activite['region_id'] ?? 'Non renseigné') ?></p>  <!-- Accès à la clé 'region_id' -->
+    </div>
+<?php else: ?>
+    <p>Aucune information disponible pour cet établissement.</p>
+<?php endif; ?>
+Résumé :
+La méthode Detail : J'ai simplifié la méthode pour qu'elle retourne directement le premier élément du tableau (puisque tu t'attends à un seul résultat). Si aucune donnée n'est trouvée, la méthode retourne null.
+Le contrôleur : Aucun changement majeur à apporter ici, il récupère maintenant un tableau simple pour $activite.
+La vue : Tu accèdes maintenant directement aux clés du tableau simple ($activite['desc'], $activite['region_id']).
+Cela devrait maintenant fonctionner correctement pour afficher les détails de l'établissement sans erreurs.
+
+
+//affiche les meme id
+public function Detail($id)
+{
+    // Préparer la requête pour récupérer les capacités d'accueil associées à cet établissement
+    $detail = $this->Db->prepare('SELECT 
+        e.id_etablissement,
+        e.lieu_etablissement,
+        e.type_etablissement,
+        e.id_region,
+        r.id_region,
+        r.nom_region,
+        a.id_activite,
+        a.sous_activite,
+        a.type_activite,
+        a.activite,
+        a.produit,
+        a.compte,
+        a.libelle_pcop,
+        a.montant,
+        a.realise,
+        a.encoure,
+        c.id_capacite,
+        c.id_etablissement,
+        c.id_region,
+        c.effectif_salle,
+        c.hauteur_salle,
+        c.largeur_salle,
+        c.longueur_salle,
+        c.nom_salle,
+        c.utilisation_salle,
+        c.etat
+    FROM etablissement AS e
+    INNER JOIN region AS r ON e.id_region = r.id_region
+    INNER JOIN activite AS a ON a.id_etablissement = e.id_etablissement
+    INNER JOIN capacitedaccueil AS c ON c.id_etablissement = e.id_etablissement
+    WHERE e.id_etablissement = ?');
+    
+    $detail->execute([$id]);
+
+    // Organiser les résultats sous forme de tableau associatif, avec les capacités d'accueil groupées
+    $result = $detail->fetchAll(PDO::FETCH_ASSOC);
+    $capacities = [];
+    foreach ($result as $row) {
+        $id_etablissement = $row['id_etablissement'];
+        
+        if (!isset($capacities[$id_etablissement])) {
+            $capacities[$id_etablissement] = $row; // Ajouter les informations principales de l'établissement
+            $capacities[$id_etablissement]['capacites'] = []; // Créer une clé pour stocker les capacités
+        }
+
+        // Ajouter les données de chaque capacité d'accueil dans le tableau 'capacites'
+        $capacities[$id_etablissement]['capacites'][] = [
+            'id_capacite' => $row['id_capacite'],
+            'nom_salle' => $row['nom_salle'],
+            'utilisation_salle' => $row['utilisation_salle'],
+            'hauteur_salle' => $row['hauteur_salle'],
+            'longueur_salle' => $row['longueur_salle'],
+            'largeur_salle' => $row['largeur_salle'],
+            'etat' => $row['etat']
+        ];
+    }
+
+    // Retourner les données structurées
+    return $capacities;
+}
+Explication des Modifications :
+Nous avons utilisé une boucle foreach pour parcourir les résultats.
+Les données des établissements sont stockées dans un tableau $capacities où chaque établissement est une entrée et ses capacités d'accueil sont stockées sous une clé capacites.
+Ainsi, un établissement pourra contenir plusieurs salles avec leurs informations respectives.
+
+
+
+
+
+
+   public function Detail($id)
+    {
+        // Préparer la requête pour récupérer les capacités d'accueil associées à cet établissement
+        $detail = $this->Db->prepare('SELECT 
+            e.id_etablissement,
+            e.lieu_etablissement,
+            e.type_etablissement,
+            e.id_region,
+            r.id_region,
+            r.nom_region,
+            a.id_activite,
+            a.sous_activite,
+            a.type_activite,
+            a.activite,
+            a.produit,
+            a.compte,
+            a.libelle_pcop,
+            a.montant,
+            a.realise,
+            a.encours,
+            c.id_capacite,
+            c.id_etablissement,
+            c.id_region,
+            c.effectif_salle,
+            c.hauteur_salle,
+            c.largeur_salle,
+            c.longueur_salle,
+            c.nom_salle,
+            c.utilisation_salle,
+            c.etat
+        FROM etablissement AS e
+        INNER JOIN region AS r ON e.id_region = r.id_region
+        INNER JOIN activite AS a ON a.id_etablissement = e.id_etablissement
+        INNER JOIN capacitedaccueil AS c ON c.id_etablissement = e.id_etablissement
+        WHERE e.id_etablissement = ?');
+        
+        $detail->execute([$id]);
+    
+        // Organiser les résultats sous forme de tableau associatif, avec les capacités d'accueil groupées
+        $result = $detail->fetchAll(PDO::FETCH_ASSOC);
+        $capacities = [];
+        foreach ($result as $row) {
+            $id_etablissement = $row['id_etablissement'];
+    
+            if (!isset($capacities[$id_etablissement])) {
+                $capacities[$id_etablissement] = $row; // Ajouter les informations principales de l'établissement
+                $capacities[$id_etablissement]['capacites'] = []; // Créer une clé pour stocker les capacités
+            }
+    
+            // Ajouter les données de chaque capacité d'accueil dans le tableau 'capacites'
+            $capacities[$id_etablissement]['capacites'][] = [
+                'id_capacite' => $row['id_capacite'],
+                'nom_salle' => $row['nom_salle'],
+                'utilisation_salle' => $row['utilisation_salle'],
+                'hauteur_salle' => $row['hauteur_salle'],
+                'longueur_salle' => $row['longueur_salle'],
+                'largeur_salle' => $row['largeur_salle'],
+                'etat' => $row['etat']
+            ];
+        }
+
+        $activite = [];
+        foreach ($result as $row) {
+            $id_etablissement = $row['id_etablissement'];
+    
+            if (!isset($activite[$id_etablissement])) {
+                $activite[$id_etablissement] = $row; // Ajouter les informations principales de l'établissement
+                $activite[$id_etablissement]['activite'] = []; // Créer une clé pour stocker les capacités
+            }
+            $activite[$id_etablissement]['activites'][] = [
+                'id_activite' => $row['id_activite'],
+                'type_activite' => $row['type_activite'],
+                'sous_activite' => $row['sous_activite'],
+                'activite' => $row['activite'],
+                'produit' => $row['produit'],
+                'compte' => $row['compte'],
+                'montant' => $row['montant'],
+                'realise' => $row['realise'],
+                'encoure' => $row['encoure'],
+                'libelle_pcop' => $row['libelle_pcop']
+            ];
+        }
+    
+        // Retourner les données structurées
+        return $capacities;
+        return $activite;
+
+       
+    
+    }
+
+public function detail()
+        {
+            // Vérifier si l'id est passé dans l'URL
+            $idEtablissement = isset($_GET['id']) ? intval($_GET['id']) : 0;
+    
+            // Si l'ID est valide, récupérer les informations de l'établissement et ses capacités
+            if ($idEtablissement > 0) {
+                $post = $this->post->findById($idEtablissement);  // Récupérer l'établissement par son ID
+                $detail = $this->post->Detail($idEtablissement);  // Récupérer les capacités d'accueil
+            }
+    
+            // Passer les données à la vue
+            require_once 'views/post/detail.php';
+        }

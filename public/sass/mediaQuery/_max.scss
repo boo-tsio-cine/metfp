@@ -1,0 +1,117 @@
+@media(max-width: 948px) {
+   
+}
+
+
+@media(max-width: 840px) {
+    *{
+        font-size: 90%;
+    }
+   .list{
+    //    background: #000;
+
+        &-detail{
+            flex-direction: column;
+            // background: #000;
+            // justify-content: center;
+
+            &-nav{
+                padding: 0;
+                width: 100%;
+                height: auto;
+                position: fixed;
+                // top: auto;
+                @include pb(1rem);
+                &-profil{
+                    // justify-content: center;
+                    // color: brown;
+                    display: flex;
+                    gap: 1rem;
+                    align-items: center;
+                    justify-content: center;
+                   
+                    &-link{
+                        color: brown;
+                    }
+    
+                    & a:hover{
+                        color: coral;
+                    }
+                }
+
+                &-list{
+                    display: flex;
+                    @include pl(0);
+                    @include pr(0);
+                    margin-top: 1rem;
+                    justify-content: center;
+                    font-size: 80%;
+
+                    &-item{
+                        margin-bottom: 0;
+                        height: 1rem;
+                        
+                        justify-content: center;
+                        // border: 2px dotted blue;
+                        border: 0.5px double $fondprimary;
+                        margin-left: 0.2rem;
+                        // background: #000;
+                        text-align: center;
+
+
+                    }
+
+                    &-detail{
+
+                        &-bloc{
+
+                            &-container{
+
+                                &-table{
+                                    width: 100%; /* Ajuste la largeur selon ton besoin */
+                                    max-width: 1000px; /* Évite que la table soit trop large */
+                                    border-collapse: collapse;
+                                    margin: 20px auto;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                &-ul{
+                    display: flex;
+                }
+            }
+            &-bloc{
+                height: 100vh;
+                // margin-top: 4rem;
+
+                &-container{
+
+                    &-table{
+                      
+
+                        &-container{
+                            overflow-x: auto;
+                            display: block;
+                        }
+                    }
+                }
+
+                &-btninsert{
+                    & a{
+                        // background: #000;
+                        height: 1.5rem;
+                    }
+                }
+                
+            }
+    }
+   }
+   .footer{
+       height: 2rem;
+       font-size: 50%;
+       @include pl(.5rem);
+       @include pr(.5rem);
+   }
+}

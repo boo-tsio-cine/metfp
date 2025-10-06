@@ -1,0 +1,53 @@
+.recherche{
+   &-form{
+       margin-top: 1rem;
+       display: flex;
+       justify-content: center;
+       gap:2rem;
+
+
+       &-input{
+
+           width: 30rem;
+           height: 2rem;
+           border-radius: 1rem;
+           @include pl(1rem);
+           @include pr(1rem);
+       }
+
+       & button{
+           background: $colorentetetable1;
+           width: 10rem;
+           border-radius: 1rem;
+           border-color: chocolate;
+       }
+   }
+
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    &-bloc{
+        &-info{
+
+            background: rgb(156, 79, 2);
+            width: 20rem;
+            height: 8rem;
+            margin-top: 2rem;
+            position: relative;
+
+            & :hover{
+                background: blue;
+            }
+        }
+
+        &-detail{
+            // background: rgb(195, 216, 5);
+            width: 20rem;
+            height: 8rem;
+            position: relative;
+        }
+    }
+}
+
+
